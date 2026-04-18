@@ -55,7 +55,7 @@ GSTREAMER_URL="https://gstreamer.freedesktop.org/data/pkg/osx/1.28.1/gstreamer-1
 DXVK_PREBUILT_URL="https://github.com/Gcenx/DXVK-macOS/releases/download/v1.10.3-20230507-repack/dxvk-macOS-async-v1.10.3-20230507-repack.tar.gz"
 WINE_STABLE_URL="https://github.com/Gcenx/macOS_Wine_builds/releases/download/11.0/wine-stable-11.0-osx64.tar.xz"
 DXMT_DEFAULT_URL="https://github.com/3Shain/dxmt/releases/latest/download/dxmt.tar.gz"
-VKD3D_DEFAULT_URL="https://github.com/mont127/CheeseInstallation/releases/download/v1.0.0/vkd3d-proton.tar.zst"
+VKD3D_DEFAULT_URL="https://github.com/mont127/CheeseInstallation/releases/download/v1.0.0/vkd3d-proton.zip"
 GPTK_PACKAGE_URL="https://github.com/mont127/CheeseInstallation/releases/download/v1.0.0/gptk-package.tar.xz"
 
 PORTABLE_BASE_URL="https://github.com/mont127/CheeseInstallation/releases/download/v1.0.0"
@@ -366,26 +366,8 @@ install_vkd3d() {
   rm -rf "$extract_dir"
   mkdir -p "$extract_dir"
 
-  # Detect format and extract accordingly
+# Detect format and extract accordingly
   case "$VKD3D_URL" in
-    *.tar.zst)
-      # Try multiple zstd paths: homebrew, system, then tar --zstd
-      ZSTD_BIN=""
-      if [ -x /opt/homebrew/bin/zstd ]; then
-        ZSTD_BIN="/opt/homebrew/bin/zstd"
-      elif [ -x /usr/local/bin/zstd ]; then
-        ZSTD_BIN="/usr/local/bin/zstd"
-      elif command -v zstd >/dev/null 2>&1; then
-        ZSTD_BIN="$(command -v zstd)"
-      fi
-
-      if [ -n "$ZSTD_BIN" ]; then
-        "$ZSTD_BIN" -d "$archive" -o "$archive.tar" && tar -xf "$archive.tar" -C "$extract_dir"
-        rm -f "$archive.tar"
-      else
-        tar --zstd -xf "$archive" -C "$extract_dir"
-      fi
-      ;;
     *.tar.gz|*.tgz)
       tar -xzf "$archive" -C "$extract_dir"
       ;;
